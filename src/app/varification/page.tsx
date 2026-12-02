@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 
 const CODE_LENGTH = 6;
-const INITIAL_DIGITS = ["4", "8", "1", "9", "", ""];
+const INITIAL_DIGITS = ["", "", "", "", "", ""];
 const createEmptyDigits = () => Array<string>(CODE_LENGTH).fill("");
 
 export default function VerificationCodeInputPanelPage() {

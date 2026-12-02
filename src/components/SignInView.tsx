@@ -10,12 +10,11 @@ export default function SignInView() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-    }, 1200);
+   
+    console.log(email,password);
+    
   };
-console.log(email,password);
+
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FA] text-zinc-900 selection:bg-[#EB4B44]/20 selection:text-[#EB4B44] font-sans antialiased">
       {/* Left Column: Coral Hero / Brand Banner */}
