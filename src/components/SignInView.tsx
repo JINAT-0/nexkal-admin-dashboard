@@ -3,17 +3,16 @@
 import React, { useState } from "react";
 
 export default function SignInView() {
-  const [email, setEmail] = useState("camille@nexkal.app");
-  const [password, setPassword] = useState("password123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showForgotNotice, setShowForgotNotice] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-    }, 1200);
+   
+    console.log(email,password);
+    
   };
 
   return (
@@ -87,11 +86,8 @@ export default function SignInView() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                onFocus={() => {
-                 if (email === "camille@nexkal.app") {
-                   setEmail("");
-                   }
-}}
+                
+
                 placeholder="camille@nexkal.app"
                 required
                 className="w-full px-4 py-3 rounded-xl border border-zinc-200 bg-white text-zinc-900 text-[14px] placeholder-zinc-400 shadow-sm focus:outline-none focus:border-[#FFA39E] focus:ring-4 focus:ring-[#EE5249]/15 transition-all"
