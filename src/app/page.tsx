@@ -1,6 +1,5 @@
-import SignInView from "@/components/SignInView";
-
+import SignInPage from "./sign-in/page";
 
 export default function Home() {
-  return <SignInView />;
+  return <SignInPage />;
 }
