@@ -1,9 +1,10 @@
+import React from "react";
 import type { AuthTheme } from "./AuthBrandPanel";
 
 interface AuthHeaderProps {
   titlePrefix: string;
   titleHighlight: string;
-  subtitle: string;
+  subtitle?: React.ReactNode;
   theme?: AuthTheme;
   prefixBold?: boolean;
   className?: string;
@@ -32,9 +33,11 @@ export function AuthHeader({
           {titleHighlight}
         </span>
       </h2>
-      <p className="text-[13px] sm:text-[13.5px] text-[#7A807C] mt-2 leading-[1.5]">
-        {subtitle}
-      </p>
+      {subtitle ? (
+        <p className="text-[13px] sm:text-[13.5px] text-[#7A807C] mt-2 leading-[1.5]">
+          {subtitle}
+        </p>
+      ) : null}
     </div>
   );
 }
