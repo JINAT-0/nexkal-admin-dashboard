@@ -10,7 +10,7 @@ function formatCountdown(totalSeconds: number): string {
 }
 
 export default function EmailSupportPage() {
-  const [secondsLeft, setSecondsLeft] = useState(42);
+  const [secondsLeft, setSecondsLeft] = useState(60);
   const isCounting = secondsLeft > 0;
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function EmailSupportPage() {
 
   const handleResend = () => {
     if (secondsLeft > 0) return;
-    setSecondsLeft(42);
+    setSecondsLeft(60);
   };
 
   return (
