@@ -625,20 +625,16 @@ export default function DashboardBarPage() {
                 <button
                   type="button"
                   onClick={() => setRangeMenuOpen((prev) => !prev)}
-                  className="h-[34px] px-3.5 rounded-full bg-[#E3EFE7] border border-[#BBD8C5] text-[#17593A] text-[12px] font-medium flex items-center gap-1.5 hover:bg-[#D9EAE0] transition-colors cursor-pointer"
+                  className="h-[36px] px-4 rounded-full bg-[#E6EFE9] border border-[#3B7C59]/65 text-[#17593A] text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_2px_6px_rgba(23,89,58,0.12)] hover:bg-[#DCE9E0] transition-colors cursor-pointer"
                 >
                   <span>{timeRange}</span>
                   <svg
                     aria-hidden="true"
-                    className="w-3 h-3 opacity-80"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                    className="w-2.5 h-2.5 text-[#17593A]"
+                    viewBox="0 0 12 12"
+                    fill="currentColor"
                   >
-                    <path d="m6 9 6 6 6-6" />
+                    <path d="M3 4.5 6 8l3-3.5H3Z" />
                   </svg>
                 </button>
 
@@ -668,8 +664,8 @@ export default function DashboardBarPage() {
               </div>
 
               {/* Environment Pill */}
-              <div className="h-[34px] px-3 rounded-full bg-[#E6F2EA] text-[#1D6744] text-[12px] font-medium flex items-center gap-1.5 select-none">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1E8E54]" />
+              <div className="h-[32px] px-3 rounded-full bg-[#DCECE1] text-[#17593A] text-[12px] font-medium flex items-center gap-1.5 select-none">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1C7B4C]" />
                 <span>Production</span>
               </div>
 
@@ -677,7 +673,7 @@ export default function DashboardBarPage() {
               <div className="relative flex items-center">
                 <svg
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-[#9A9E99] absolute left-3 pointer-events-none"
+                  className="w-3.5 h-3.5 text-[#9A9E99] absolute left-3.5 pointer-events-none"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -695,9 +691,9 @@ export default function DashboardBarPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search users, foods..."
                   aria-label="Search users, foods"
-                  className="h-[34px] w-[190px] sm:w-[225px] pl-8 pr-11 rounded-full bg-white border border-[#E7E7E1] text-[12px] text-[#181C19] placeholder-[#9A9E99] shadow-[0_1px_2px_rgba(0,0,0,0.02)] focus:outline-none focus:border-[#9EC4B0] transition-colors"
+                  className="h-[38px] w-[205px] sm:w-[235px] pl-9 pr-12 rounded-[12px] bg-white border border-[#E6E6E0] text-[12px] text-[#181C19] placeholder-[#9A9E99] shadow-[0_1px_2px_rgba(0,0,0,0.02)] focus:outline-none focus:border-[#9EC4B0] transition-colors"
                 />
-                <kbd className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded-md bg-[#F4F4F0] border border-[#E7E7E1] text-[10px] font-medium text-[#8E938F]">
+                <kbd className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded-[6px] bg-[#F8F8F5] border border-[#E5E5DF] text-[10px] font-medium text-[#8E938F]">
                   ⌘K
                 </kbd>
               </div>
@@ -706,11 +702,11 @@ export default function DashboardBarPage() {
               <button
                 type="button"
                 aria-label="Notifications"
-                className="relative w-[34px] h-[34px] rounded-full bg-white border border-[#E7E7E1] flex items-center justify-center text-[#4D524E] hover:text-[#181C19] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors cursor-pointer"
+                className="relative w-[38px] h-[38px] rounded-full bg-white border border-[#E6E6E0] flex items-center justify-center text-[#3D423E] hover:text-[#181C19] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors cursor-pointer"
               >
                 <svg
                   aria-hidden="true"
-                  className="w-4 h-4"
+                  className="w-[17px] h-[17px]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -721,7 +717,7 @@ export default function DashboardBarPage() {
                   <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
                   <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
-                <span className="absolute top-1.5 right-2 w-1.5 h-1.5 rounded-full bg-[#E85B48]" />
+                <span className="absolute top-[7px] right-[8px] w-[6px] h-[6px] rounded-full bg-[#16623F]" />
               </button>
             </div>
           </header>
@@ -729,10 +725,10 @@ export default function DashboardBarPage() {
           {/* Top KPI Row */}
           <section
             aria-label="Key metrics"
-            className="bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0EC]"
+            className="bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] py-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0EC]"
           >
             {KPI_METRICS.map((kpi) => (
-              <div key={kpi.id} className="px-5 py-4 flex flex-col justify-between">
+              <div key={kpi.id} className="px-5 py-1 flex flex-col justify-between">
                 <p className="text-[11.5px] font-medium text-[#7A807C]">
                   {kpi.label}
                 </p>
