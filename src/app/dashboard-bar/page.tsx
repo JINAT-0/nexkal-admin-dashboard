@@ -218,16 +218,16 @@ type NavSectionItem = {
   id: string;
   label: string;
   icon:
-    | "overview"
-    | "users"
-    | "subscriptions"
-    | "plans"
-    | "ai"
-    | "food"
-    | "reports"
-    | "status"
-    | "team"
-    | "audit";
+  | "overview"
+  | "users"
+  | "subscriptions"
+  | "plans"
+  | "ai"
+  | "food"
+  | "reports"
+  | "status"
+  | "team"
+  | "audit";
   badge?: string;
 };
 
@@ -508,11 +508,10 @@ export default function DashboardBarPage() {
                         setActiveNav(item.id);
                         setMobileMenuOpen(false);
                       }}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-[10px] text-[13px] transition-all cursor-pointer ${
-                        isActive
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-[10px] text-[13px] transition-all cursor-pointer ${isActive
                           ? "bg-white text-[#181C19] font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.06)] border border-[#ECECE6]"
                           : "text-[#616662] hover:text-[#181C19] hover:bg-[#F6F6F2] font-medium border border-transparent"
-                      }`}
+                        }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <span
@@ -649,11 +648,10 @@ export default function DashboardBarPage() {
                             setTimeRange(option);
                             setRangeMenuOpen(false);
                           }}
-                          className={`w-full text-left px-3.5 py-1.5 text-[12px] transition-colors cursor-pointer ${
-                            timeRange === option
+                          className={`w-full text-left px-3.5 py-1.5 text-[12px] transition-colors cursor-pointer ${timeRange === option
                               ? "text-[#16623F] font-semibold bg-[#F2F8F4]"
                               : "text-[#4D524E] hover:bg-[#F7F7F3]"
-                          }`}
+                            }`}
                         >
                           {option}
                         </button>
@@ -746,11 +744,10 @@ export default function DashboardBarPage() {
 
                 <p className="mt-2.5 text-[11px] flex items-center gap-1 leading-none">
                   <span
-                    className={`font-semibold inline-flex items-center gap-0.5 ${
-                      kpi.deltaTone === "positive"
+                    className={`font-semibold inline-flex items-center gap-0.5 ${kpi.deltaTone === "positive"
                         ? "text-[#17593A]"
                         : "text-[#D94436]"
-                    }`}
+                      }`}
                   >
                     <span className="text-[8px]">▲</span>
                     {kpi.delta}
