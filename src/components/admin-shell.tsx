@@ -5,6 +5,70 @@ import Link from "next/link";
 
 export type TimeRange = "Last 7 days" | "Last 14 days" | "Last 30 days";
 
+interface NotificationItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  time: string;
+  unread: boolean;
+  icon: "sparkle" | "flag" | "alert" | "user" | "crown";
+  badgeBg: string;
+  badgeText: string;
+}
+
+const INITIAL_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: "ai-budget-60",
+    title: "AI budget passed 60%",
+    subtitle: "€312 of €500 · day 8",
+    time: "12 min",
+    unread: true,
+    icon: "sparkle",
+    badgeBg: "bg-[#DCEEF2]",
+    badgeText: "text-[#269EB1]",
+  },
+  {
+    id: "food-reports-3",
+    title: "3 new food reports",
+    subtitle: "Coca-Cola Zero 33 cl",
+    time: "1 h",
+    unread: true,
+    icon: "flag",
+    badgeBg: "bg-[#DCECE2]",
+    badgeText: "text-[#17593A]",
+  },
+  {
+    id: "ai-provider-degraded",
+    title: "AI provider degraded",
+    subtitle: "Photo latency 6.2 s (p95)",
+    time: "2 h",
+    unread: false,
+    icon: "alert",
+    badgeBg: "bg-[#FCF4DF]",
+    badgeText: "text-[#C89422]",
+  },
+  {
+    id: "yanis-plan-limit",
+    title: "Yanis B. changed a plan limit",
+    subtitle: "Photo AI · Premium 100 → 80",
+    time: "5 h",
+    unread: false,
+    icon: "user",
+    badgeBg: "bg-[#F3F3EF]",
+    badgeText: "text-[#7A807C]",
+  },
+  {
+    id: "subs-recovered",
+    title: "4 subscriptions recovered",
+    subtitle: "Billing retry → active",
+    time: "Yesterday",
+    unread: false,
+    icon: "crown",
+    badgeBg: "bg-[#FCF4DF]",
+    badgeText: "text-[#C89422]",
+  },
+];
+
 type NavSectionItem = {
   id: string;
   label: string;
@@ -134,11 +198,52 @@ function NavIcon({ icon }: { icon: NavSectionItem["icon"] }) {
   }
 }
 
+function NotificationIcon({ icon }: { icon: NotificationItem["icon"] }) {
+  const cls = "w-3.5 h-3.5";
+  switch (icon) {
+    case "sparkle":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+        </svg>
+      );
+    case "flag":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 21V4" />
+          <path d="M4 5h12l-1.5 4L16 13H4" />
+        </svg>
+      );
+    case "alert":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </svg>
+      );
+    case "user":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M5 20a7 7 0 0 1 14 0" />
+        </svg>
+      );
+    case "crown":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m3 8 4 4 5-6 5 6 4-4-2 11H5L3 8Z" />
+        </svg>
+      );
+  }
+}
+
 interface AdminShellProps {
   children: React.ReactNode;
   brandHref?: string;
   timeRange?: TimeRange;
   onTimeRangeChange?: (range: TimeRange) => void;
+  defaultNotificationsOpen?: boolean;
 }
 
 export default function AdminShell({
@@ -146,20 +251,40 @@ export default function AdminShell({
   brandHref = "/dashboard-bar",
   timeRange: controlledRange,
   onTimeRangeChange,
+  defaultNotificationsOpen = false,
 }: AdminShellProps) {
   const [activeNav, setActiveNav] = useState("overview");
   const [internalRange, setInternalRange] = useState<TimeRange>("Last 14 days");
   const [rangeMenuOpen, setRangeMenuOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(
+    defaultNotificationsOpen
+  );
+  const [notifications, setNotifications] = useState<NotificationItem[]>(
+    INITIAL_NOTIFICATIONS
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const rangeDropdownRef = useRef<HTMLDivElement>(null);
+  const notificationsRef = useRef<HTMLDivElement>(null);
+
+  const hasUnread = notifications.some((item) => item.unread);
 
   const timeRange = controlledRange ?? internalRange;
   const setTimeRange = (range: TimeRange) => {
     setInternalRange(range);
     onTimeRangeChange?.(range);
+  };
+
+  const markAllRead = () => {
+    setNotifications((prev) => prev.map((item) => ({ ...item, unread: false })));
+  };
+
+  const markOneRead = (id: string) => {
+    setNotifications((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, unread: false } : item))
+    );
   };
 
   useEffect(() => {
@@ -170,6 +295,7 @@ export default function AdminShell({
       }
       if (e.key === "Escape") {
         setRangeMenuOpen(false);
+        setNotificationsOpen(false);
         setMobileMenuOpen(false);
       }
     };
@@ -180,6 +306,12 @@ export default function AdminShell({
         !rangeDropdownRef.current.contains(e.target as Node)
       ) {
         setRangeMenuOpen(false);
+      }
+      if (
+        notificationsRef.current &&
+        !notificationsRef.current.contains(e.target as Node)
+      ) {
+        setNotificationsOpen(false);
       }
     };
 
@@ -434,26 +566,101 @@ export default function AdminShell({
               </div>
 
               {/* Notifications */}
-              <button
-                type="button"
-                aria-label="Notifications"
-                className="relative w-[38px] h-[38px] rounded-full bg-white border border-[#E6E6E0] flex items-center justify-center text-[#3D423E] hover:text-[#181C19] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors cursor-pointer"
-              >
-                <svg
-                  aria-hidden="true"
-                  className="w-[17px] h-[17px]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+              <div className="relative" ref={notificationsRef}>
+                <button
+                  type="button"
+                  aria-label="Notifications"
+                  aria-expanded={notificationsOpen}
+                  onClick={() => setNotificationsOpen((prev) => !prev)}
+                  className="relative w-[38px] h-[38px] rounded-full bg-white border border-[#E6E6E0] flex items-center justify-center text-[#3D423E] hover:text-[#181C19] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors cursor-pointer"
                 >
-                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                </svg>
-                <span className="absolute top-[7px] right-[8px] w-[6px] h-[6px] rounded-full bg-[#16623F]" />
-              </button>
+                  <svg
+                    aria-hidden="true"
+                    className="w-[17px] h-[17px]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                  {hasUnread ? (
+                    <span className="absolute top-[7px] right-[8px] w-[6px] h-[6px] rounded-full bg-[#16623F]" />
+                  ) : null}
+                </button>
+
+                {notificationsOpen ? (
+                  <div
+                    role="dialog"
+                    aria-label="Notifications"
+                    className="absolute right-0 mt-2.5 w-[332px] sm:w-[348px] rounded-[18px] bg-white border border-[#EAEAE4] shadow-[0_18px_42px_rgba(24,28,25,0.12),0_4px_12px_rgba(0,0,0,0.04)] overflow-hidden z-40"
+                  >
+                    {/* Header */}
+                    <div className="px-4 py-3 flex items-center justify-between border-b border-[#F1F1EC]">
+                      <h2 className="text-[13.5px] font-semibold text-[#181C19]">
+                        Notifications
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={markAllRead}
+                        className="text-[11.5px] font-medium text-[#16623F] hover:text-[#114A30] transition-colors cursor-pointer"
+                      >
+                        Mark all read
+                      </button>
+                    </div>
+
+                    {/* Items */}
+                    <div className="divide-y divide-[#F1F1EC]">
+                      {notifications.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => markOneRead(item.id)}
+                          className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                            item.unread
+                              ? "bg-[#EAF2EC] hover:bg-[#E3EDE6]"
+                              : "bg-white hover:bg-[#FAF9F6]"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div
+                              className={`w-7 h-7 rounded-[9px] ${item.badgeBg} ${item.badgeText} flex items-center justify-center shrink-0`}
+                            >
+                              <NotificationIcon icon={item.icon} />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-[12.5px] font-semibold text-[#181C19] leading-snug truncate">
+                                {item.title}
+                              </p>
+                              <p className="text-[11px] text-[#7A807C] leading-snug truncate mt-0.5">
+                                {item.subtitle}
+                              </p>
+                            </div>
+                          </div>
+
+                          <span className="text-[10.5px] text-[#8E938F] tabular-nums shrink-0 self-start mt-0.5">
+                            {item.time}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* Footer */}
+                    <div className="border-t border-[#F1F1EC] bg-white">
+                      <button
+                        type="button"
+                        onClick={() => setNotificationsOpen(false)}
+                        className="w-full py-2.5 text-center text-[11.5px] font-medium text-[#7A807C] hover:text-[#181C19] transition-colors cursor-pointer"
+                      >
+                        Alert settings
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+              </div>
             </div>
           </header>
 
