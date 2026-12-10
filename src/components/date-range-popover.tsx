@@ -215,7 +215,7 @@ export default function DateRangePopover({
     <div
       role="dialog"
       aria-label="Select date range"
-      className="w-[460px] sm:w-[492px] max-w-[calc(100vw-2rem)] rounded-[18px] bg-white border border-[#EAEAE4] shadow-[0_20px_50px_rgba(24,28,25,0.14),0_4px_14px_rgba(0,0,0,0.05)] overflow-hidden"
+      className="w-[460px] sm:w-[518px] max-w-[calc(100vw-2rem)] rounded-[18px] bg-white border border-[#EAEAE4] shadow-[0_20px_50px_rgba(24,28,25,0.14),0_4px_14px_rgba(0,0,0,0.05)] overflow-hidden"
     >
       <div className="flex flex-col sm:flex-row">
         {/* Presets Column */}
@@ -329,7 +329,7 @@ export default function DateRangePopover({
 
           {/* Footer */}
           <div className="pt-3 mt-3 border-t border-[#F1F1EC] flex items-center justify-between gap-3">
-            <span className="text-[10.5px] text-[#7A807C] leading-tight">
+            <span className="text-[10.5px] text-[#7A807C] leading-tight whitespace-nowrap">
               {summaryLabel}
             </span>
             <button
