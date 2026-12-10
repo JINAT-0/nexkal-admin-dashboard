@@ -370,7 +370,7 @@ export default function AdminShell({
       </div>
 
       {/* Navigation */}
-      <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 py-2 space-y-5">
+      <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3.5 py-2 space-y-4">
         {NAV_SECTIONS.map((section, idx) => (
           <div key={section.title ?? `section-${idx}`}>
             {section.title ? (
@@ -428,10 +428,10 @@ export default function AdminShell({
       </nav>
 
       {/* Profile Footer */}
-      <div className="p-3 border-t border-[#F1F1EC]">
+      <div className="p-3.5">
         <button
           type="button"
-          className="w-full flex items-center justify-between px-2 py-2 rounded-[12px] hover:bg-[#F6F6F2] transition-colors text-left cursor-pointer"
+          className="w-full flex items-center justify-between px-3 py-2.5 rounded-[14px] bg-white border border-[#ECECE6] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:bg-[#FAF9F6] transition-colors text-left cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <div
@@ -470,7 +470,7 @@ export default function AdminShell({
   return (
     <div className="min-h-screen w-full bg-[#F6F6F2] text-[#181C19] flex font-sans antialiased">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-[224px] shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-[228px] shrink-0 sticky top-0 h-screen">
         {sidebarContent}
       </aside>
 
@@ -488,10 +488,10 @@ export default function AdminShell({
       ) : null}
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-7 py-5 lg:py-6">
-        <div className="max-w-[1200px] mx-auto space-y-4">
+      <main className="flex-1 min-w-0 px-5 sm:px-6 lg:px-7 py-5 lg:py-6">
+        <div className="w-full space-y-[18px]">
           {/* Top Header */}
-          <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-1">
+          <header className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-0.5">
             <div className="flex items-start gap-3">
               <button
                 type="button"

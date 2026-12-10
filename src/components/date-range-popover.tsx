@@ -218,11 +218,11 @@ export default function DateRangePopover({
     <div
       role="dialog"
       aria-label="Select date range"
-      className="w-[460px] sm:w-[518px] max-w-[calc(100vw-2rem)] rounded-[18px] bg-white border border-[#EAEAE4] shadow-[0_20px_50px_rgba(24,28,25,0.14),0_4px_14px_rgba(0,0,0,0.05)] overflow-hidden"
+      className="w-[460px] sm:w-[532px] max-w-[calc(100vw-2rem)] rounded-[18px] bg-white border border-[#EAEAE4] shadow-[0_20px_50px_rgba(24,28,25,0.14),0_4px_14px_rgba(0,0,0,0.05)] overflow-hidden"
     >
       <div className="flex flex-col sm:flex-row">
         {/* Presets Column */}
-        <div className="w-full sm:w-[162px] p-2.5 border-b sm:border-b-0 sm:border-r border-[#F1F1EC] grid grid-cols-2 sm:grid-cols-1 gap-0.5">
+        <div className="w-full sm:w-[168px] p-3 border-b sm:border-b-0 sm:border-r border-[#F1F1EC] grid grid-cols-2 sm:grid-cols-1 gap-1">
           {PRESETS.map((preset) => {
             const isSelected = draftPreset === preset;
             return (
@@ -264,7 +264,7 @@ export default function DateRangePopover({
         </div>
 
         {/* Calendar Column */}
-        <div className="flex-1 p-4 flex flex-col justify-between">
+        <div className="flex-1 px-5 py-4 flex flex-col justify-between">
           <div>
             {/* Month Header */}
             <div className="flex items-center justify-between mb-3">
@@ -305,10 +305,10 @@ export default function DateRangePopover({
             </div>
 
             {/* Days Grid */}
-            <div className="grid grid-cols-7 gap-y-1 gap-x-1 text-center">
+            <div className="grid grid-cols-7 gap-y-1.5 gap-x-1.5 text-center">
               {calendarDays.map((dateCell, idx) => {
                 if (!dateCell) {
-                  return <div key={`empty-${idx}`} className="h-[30px]" />;
+                  return <div key={`empty-${idx}`} className="h-[32px]" />;
                 }
 
                 const cellMs = startOfDay(dateCell);
@@ -321,7 +321,7 @@ export default function DateRangePopover({
                     key={cellMs}
                     type="button"
                     onClick={() => handleDayClick(dateCell)}
-                    className={`h-[30px] rounded-[9px] text-[11.5px] tabular-nums transition-all cursor-pointer flex items-center justify-center ${
+                    className={`h-[32px] rounded-[9px] text-[11.5px] tabular-nums transition-all cursor-pointer flex items-center justify-center ${
                       isEnd
                         ? isCoral
                           ? "bg-[linear-gradient(180deg,#FF675F_0%,#EB4A44_100%)] text-white font-semibold shadow-[0_4px_12px_rgba(235,74,68,0.34)]"
@@ -341,14 +341,14 @@ export default function DateRangePopover({
           </div>
 
           {/* Footer */}
-          <div className="pt-3 mt-3 border-t border-[#F1F1EC] flex items-center justify-between gap-3">
+          <div className="pt-3.5 mt-3.5 border-t border-[#F1F1EC] flex items-center justify-between gap-4">
             <span className="text-[10.5px] text-[#7A807C] leading-tight whitespace-nowrap">
               {summaryLabel}
             </span>
             <button
               type="button"
               onClick={() => onApply(draftPreset)}
-              className={`h-[32px] px-4 rounded-full text-white text-[12px] font-semibold transition-all cursor-pointer shrink-0 hover:brightness-105 active:scale-[0.98] ${
+              className={`h-[34px] px-5 rounded-full text-white text-[12px] font-semibold transition-all cursor-pointer shrink-0 hover:brightness-105 active:scale-[0.98] ${
                 isCoral
                   ? "bg-[linear-gradient(180deg,#FF675F_0%,#EB4A44_100%)] shadow-[0_6px_16px_rgba(235,74,68,0.35)]"
                   : "bg-[linear-gradient(180deg,#2C855A_0%,#145235_100%)] shadow-[0_6px_14px_rgba(20,82,53,0.28)]"

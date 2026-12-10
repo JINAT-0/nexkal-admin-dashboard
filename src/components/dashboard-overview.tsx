@@ -378,10 +378,10 @@ export default function DashboardOverview({
       {/* Top KPI Row */}
       <section
         aria-label="Key metrics"
-        className="bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] py-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0EC]"
+        className="bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] py-[18px] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F0F0EC]"
       >
         {KPI_METRICS.map((kpi) => (
-          <div key={kpi.id} className="px-5 py-1 flex flex-col justify-between">
+          <div key={kpi.id} className="px-6 py-0.5 flex flex-col justify-between">
             <p className="text-[11.5px] font-medium text-[#7A807C]">
               {kpi.label}
             </p>
@@ -417,9 +417,9 @@ export default function DashboardOverview({
       </section>
 
       {/* Middle Row: Bar Chart + Needs Attention */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-[18px]">
         {/* Bar Chart Card */}
-        <div className="lg:col-span-8 bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-5 flex flex-col">
+        <div className="lg:col-span-8 bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-6 flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#181C19]">
               Sign-ups &amp; Premium starts
@@ -446,10 +446,10 @@ export default function DashboardOverview({
           </div>
 
           {/* Chart Plot Area */}
-          <div className="relative flex-1 min-h-[240px] flex flex-col justify-end pt-2">
-            <div className="relative h-[205px] flex">
+          <div className="relative flex-1 min-h-[250px] flex flex-col justify-end pt-2">
+            <div className="relative h-[215px] flex">
               {/* Y Axis Labels */}
-              <div className="w-8 pr-2 flex flex-col justify-between text-right text-[10.5px] text-[#9A9E99] tabular-nums select-none pb-[1px]">
+              <div className="w-9 pr-3 flex flex-col justify-between text-right text-[10.5px] text-[#9A9E99] tabular-nums select-none pb-[1px]">
                 <span>800</span>
                 <span>400</span>
                 <span>0</span>
@@ -523,8 +523,8 @@ export default function DashboardOverview({
             </div>
 
             {/* X Axis Labels */}
-            <div className="flex mt-2.5">
-              <div className="w-8 shrink-0" />
+            <div className="flex mt-3">
+              <div className="w-9 shrink-0" />
               <div
                 className="flex-1 grid gap-1.5 sm:gap-2.5 px-1 sm:px-2 text-center text-[10.5px] text-[#9A9E99] tabular-nums select-none"
                 style={{
@@ -540,8 +540,8 @@ export default function DashboardOverview({
         </div>
 
         {/* Needs Attention Card */}
-        <div className="lg:col-span-4 bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-3.5">
+        <div className="lg:col-span-4 bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-6 flex flex-col">
+          <div className="flex items-center justify-between mb-4">
             <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#181C19]">
               Needs attention
             </h2>
@@ -555,7 +555,7 @@ export default function DashboardOverview({
               <button
                 key={item.id}
                 type="button"
-                className="w-full py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3 text-left group cursor-pointer"
+                className="w-full py-3.5 first:pt-1.5 last:pb-1 flex items-center justify-between gap-3 text-left group cursor-pointer"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div
@@ -602,10 +602,10 @@ export default function DashboardOverview({
       </section>
 
       {/* Bottom Row: Users by country + How people log */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <section className="grid grid-cols-1 lg:grid-cols-[2.05fr_1fr] gap-[18px]">
         {/* Users by Country */}
-        <div className="lg:col-span-7 bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
             <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#181C19]">
               Users by country
             </h2>
@@ -614,11 +614,11 @@ export default function DashboardOverview({
             </span>
           </div>
 
-          <div className="space-y-3.5">
+          <div className="space-y-4">
             {COUNTRY_ROWS.map((country) => (
               <div
                 key={country.name}
-                className="grid grid-cols-[95px_1fr_auto] sm:grid-cols-[108px_1fr_138px] items-center gap-3"
+                className="grid grid-cols-[100px_1fr_auto] sm:grid-cols-[114px_1fr_148px] items-center gap-4"
               >
                 <span className="text-[12.5px] font-medium text-[#353A36] truncate">
                   {country.name}
@@ -647,13 +647,13 @@ export default function DashboardOverview({
         </div>
 
         {/* How People Log */}
-        <div className="lg:col-span-5 bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-5 flex flex-col justify-between">
+        <div className="bg-white rounded-[18px] border border-[#EAEAE4] shadow-[0_2px_8px_rgba(0,0,0,0.025)] p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#181C19] mb-4">
+            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#181C19] mb-5">
               How people log
             </h2>
 
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {LOGGING_METHODS.map((method) => (
                 <div key={method.label}>
                   <div className="flex items-center justify-between text-[12.5px] mb-1.5">
@@ -677,7 +677,7 @@ export default function DashboardOverview({
             </div>
           </div>
 
-          <p className="text-[11px] text-[#8E938F] mt-4 pt-1">
+          <p className="text-[11px] text-[#8E938F] mt-5">
             Manual paths cost nothing in AI.
           </p>
         </div>
