@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import GlobalSearchModal from "@/components/global-search-modal";
 
 export type TimeRange = "Last 7 days" | "Last 14 days" | "Last 30 days";
 
@@ -244,6 +245,8 @@ interface AdminShellProps {
   timeRange?: TimeRange;
   onTimeRangeChange?: (range: TimeRange) => void;
   defaultNotificationsOpen?: boolean;
+  defaultSearchOpen?: boolean;
+  defaultSearchQuery?: string;
 }
 
 export default function AdminShell({
@@ -252,6 +255,8 @@ export default function AdminShell({
   timeRange: controlledRange,
   onTimeRangeChange,
   defaultNotificationsOpen = false,
+  defaultSearchOpen = false,
+  defaultSearchQuery = "",
 }: AdminShellProps) {
   const [activeNav, setActiveNav] = useState("overview");
   const [internalRange, setInternalRange] = useState<TimeRange>("Last 14 days");
@@ -262,10 +267,10 @@ export default function AdminShell({
   const [notifications, setNotifications] = useState<NotificationItem[]>(
     INITIAL_NOTIFICATIONS
   );
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(defaultSearchOpen);
+  const [searchQuery, setSearchQuery] = useState(defaultSearchQuery);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const rangeDropdownRef = useRef<HTMLDivElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
 
@@ -275,6 +280,12 @@ export default function AdminShell({
   const setTimeRange = (range: TimeRange) => {
     setInternalRange(range);
     onTimeRangeChange?.(range);
+  };
+
+  const openSearch = () => {
+    setNotificationsOpen(false);
+    setRangeMenuOpen(false);
+    setSearchOpen(true);
   };
 
   const markAllRead = () => {
@@ -291,11 +302,14 @@ export default function AdminShell({
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        searchInputRef.current?.focus();
+        setNotificationsOpen(false);
+        setRangeMenuOpen(false);
+        setSearchOpen((prev) => !prev);
       }
       if (e.key === "Escape") {
         setRangeMenuOpen(false);
         setNotificationsOpen(false);
+        setSearchOpen(false);
         setMobileMenuOpen(false);
       }
     };
@@ -536,8 +550,13 @@ export default function AdminShell({
                 <span>Production</span>
               </div>
 
-              {/* Search Input */}
-              <div className="relative flex items-center">
+              {/* Search Trigger */}
+              <button
+                type="button"
+                onClick={openSearch}
+                aria-label="Open global search"
+                className="relative h-[38px] w-[205px] sm:w-[235px] pl-9 pr-12 rounded-[12px] bg-white border border-[#E6E6E0] text-left text-[12px] shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:border-[#CFD4D0] transition-colors flex items-center cursor-pointer"
+              >
                 <svg
                   aria-hidden="true"
                   className="w-3.5 h-3.5 text-[#9A9E99] absolute left-3.5 pointer-events-none"
@@ -551,19 +570,17 @@ export default function AdminShell({
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </svg>
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search users, foods..."
-                  aria-label="Search users, foods"
-                  className="h-[38px] w-[205px] sm:w-[235px] pl-9 pr-12 rounded-[12px] bg-white border border-[#E6E6E0] text-[12px] text-[#181C19] placeholder-[#9A9E99] shadow-[0_1px_2px_rgba(0,0,0,0.02)] focus:outline-none focus:border-[#9EC4B0] transition-colors"
-                />
+                <span
+                  className={`truncate ${
+                    searchQuery ? "text-[#181C19]" : "text-[#9A9E99]"
+                  }`}
+                >
+                  {searchQuery || "Search users, foods..."}
+                </span>
                 <kbd className="pointer-events-none absolute right-2.5 px-1.5 py-0.5 rounded-[6px] bg-[#F8F8F5] border border-[#E5E5DF] text-[10px] font-medium text-[#8E938F]">
                   ⌘K
                 </kbd>
-              </div>
+              </button>
 
               {/* Notifications */}
               <div className="relative" ref={notificationsRef}>
@@ -667,6 +684,14 @@ export default function AdminShell({
           {children}
         </div>
       </main>
+
+      <GlobalSearchModal
+        isOpen={searchOpen}
+        query={searchQuery}
+        onQueryChange={setSearchQuery}
+        onClose={() => setSearchOpen(false)}
+        onSelectNav={(navId) => setActiveNav(navId)}
+      />
     </div>
   );
 }
