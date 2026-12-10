@@ -11,7 +11,10 @@ interface DailySignupPoint {
   premiumActual: number;
 }
 
-const CHART_DATA_BY_RANGE: Record<TimeRange, DailySignupPoint[]> = {
+const CHART_DATA_BY_RANGE: Partial<Record<TimeRange, DailySignupPoint[]>> = {
+  Today: [
+    { day: "8", dateLabel: "Nov 8", signups: 755, premiumScaled: 498, premiumActual: 83 },
+  ],
   "Last 14 days": [
     { day: "26", dateLabel: "Oct 26", signups: 410, premiumScaled: 222, premiumActual: 37 },
     { day: "27", dateLabel: "Oct 27", signups: 375, premiumScaled: 180, premiumActual: 30 },
@@ -51,6 +54,16 @@ const CHART_DATA_BY_RANGE: Record<TimeRange, DailySignupPoint[]> = {
     { day: "2", dateLabel: "Nov 2", signups: 535, premiumScaled: 288, premiumActual: 48 },
     { day: "4", dateLabel: "Nov 4", signups: 660, premiumScaled: 408, premiumActual: 68 },
     { day: "6", dateLabel: "Nov 6", signups: 650, premiumScaled: 372, premiumActual: 62 },
+    { day: "8", dateLabel: "Nov 8", signups: 755, premiumScaled: 498, premiumActual: 83 },
+  ],
+  "This month": [
+    { day: "1", dateLabel: "Nov 1", signups: 570, premiumScaled: 342, premiumActual: 57 },
+    { day: "2", dateLabel: "Nov 2", signups: 535, premiumScaled: 288, premiumActual: 48 },
+    { day: "3", dateLabel: "Nov 3", signups: 605, premiumScaled: 360, premiumActual: 60 },
+    { day: "4", dateLabel: "Nov 4", signups: 660, premiumScaled: 408, premiumActual: 68 },
+    { day: "5", dateLabel: "Nov 5", signups: 695, premiumScaled: 438, premiumActual: 73 },
+    { day: "6", dateLabel: "Nov 6", signups: 650, premiumScaled: 372, premiumActual: 62 },
+    { day: "7", dateLabel: "Nov 7", signups: 715, premiumScaled: 468, premiumActual: 78 },
     { day: "8", dateLabel: "Nov 8", signups: 755, premiumScaled: 498, premiumActual: 83 },
   ],
 };
@@ -285,16 +298,19 @@ function Sparkline({
 interface DashboardOverviewProps {
   brandHref?: string;
   defaultNotificationsOpen?: boolean;
+  defaultDateRangeOpen?: boolean;
 }
 
 export default function DashboardOverview({
   brandHref = "/dashboard-bar",
   defaultNotificationsOpen = false,
+  defaultDateRangeOpen = false,
 }: DashboardOverviewProps) {
   const [timeRange, setTimeRange] = useState<TimeRange>("Last 14 days");
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
 
-  const chartData = CHART_DATA_BY_RANGE[timeRange];
+  const chartData =
+    CHART_DATA_BY_RANGE[timeRange] ?? CHART_DATA_BY_RANGE["Last 14 days"]!;
   const maxChartY = 800;
 
   return (
@@ -303,6 +319,7 @@ export default function DashboardOverview({
       timeRange={timeRange}
       onTimeRangeChange={setTimeRange}
       defaultNotificationsOpen={defaultNotificationsOpen}
+      defaultDateRangeOpen={defaultDateRangeOpen}
     >
       {/* Top KPI Row */}
       <section

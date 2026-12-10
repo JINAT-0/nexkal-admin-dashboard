@@ -2,8 +2,11 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import DateRangePopover, {
+  type DateRangePreset,
+} from "@/components/date-range-popover";
 
-export type TimeRange = "Last 7 days" | "Last 14 days" | "Last 30 days";
+export type TimeRange = DateRangePreset;
 
 interface NotificationItem {
   id: string;
@@ -244,6 +247,7 @@ interface AdminShellProps {
   timeRange?: TimeRange;
   onTimeRangeChange?: (range: TimeRange) => void;
   defaultNotificationsOpen?: boolean;
+  defaultDateRangeOpen?: boolean;
 }
 
 export default function AdminShell({
@@ -252,10 +256,11 @@ export default function AdminShell({
   timeRange: controlledRange,
   onTimeRangeChange,
   defaultNotificationsOpen = false,
+  defaultDateRangeOpen = false,
 }: AdminShellProps) {
   const [activeNav, setActiveNav] = useState("overview");
   const [internalRange, setInternalRange] = useState<TimeRange>("Last 14 days");
-  const [rangeMenuOpen, setRangeMenuOpen] = useState(false);
+  const [rangeMenuOpen, setRangeMenuOpen] = useState(defaultDateRangeOpen);
   const [notificationsOpen, setNotificationsOpen] = useState(
     defaultNotificationsOpen
   );
@@ -491,7 +496,11 @@ export default function AdminShell({
               <div className="relative" ref={rangeDropdownRef}>
                 <button
                   type="button"
-                  onClick={() => setRangeMenuOpen((prev) => !prev)}
+                  aria-expanded={rangeMenuOpen}
+                  onClick={() => {
+                    setNotificationsOpen(false);
+                    setRangeMenuOpen((prev) => !prev);
+                  }}
                   className="h-[36px] px-4 rounded-full bg-[#E6EFE9] border border-[#3B7C59]/65 text-[#17593A] text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_2px_6px_rgba(23,89,58,0.12)] hover:bg-[#DCE9E0] transition-colors cursor-pointer"
                 >
                   <span>{timeRange}</span>
@@ -506,26 +515,14 @@ export default function AdminShell({
                 </button>
 
                 {rangeMenuOpen ? (
-                  <div className="absolute right-0 mt-1.5 w-40 rounded-xl bg-white border border-[#E7E7E1] shadow-[0_10px_28px_rgba(0,0,0,0.08)] py-1 z-30">
-                    {(["Last 7 days", "Last 14 days", "Last 30 days"] as TimeRange[]).map(
-                      (option) => (
-                        <button
-                          key={option}
-                          type="button"
-                          onClick={() => {
-                            setTimeRange(option);
-                            setRangeMenuOpen(false);
-                          }}
-                          className={`w-full text-left px-3.5 py-1.5 text-[12px] transition-colors cursor-pointer ${
-                            timeRange === option
-                              ? "text-[#16623F] font-semibold bg-[#F2F8F4]"
-                              : "text-[#4D524E] hover:bg-[#F7F7F3]"
-                          }`}
-                        >
-                          {option}
-                        </button>
-                      )
-                    )}
+                  <div className="absolute left-0 sm:left-auto sm:right-0 mt-2.5 z-40">
+                    <DateRangePopover
+                      selectedPreset={timeRange}
+                      onApply={(preset) => {
+                        setTimeRange(preset);
+                        setRangeMenuOpen(false);
+                      }}
+                    />
                   </div>
                 ) : null}
               </div>
