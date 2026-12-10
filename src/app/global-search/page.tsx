@@ -5,7 +5,7 @@ export default function GlobalSearchPage() {
     <DashboardOverview
       brandHref="/global-search"
       defaultSearchOpen
-      defaultSearchQuery="mar"
+      defaultSearchQuery=""
     />
   );
 }
