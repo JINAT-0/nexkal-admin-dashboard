@@ -285,11 +285,15 @@ function Sparkline({
 interface DashboardOverviewProps {
   brandHref?: string;
   defaultNotificationsOpen?: boolean;
+  defaultSearchOpen?: boolean;
+  defaultSearchQuery?: string;
 }
 
 export default function DashboardOverview({
   brandHref = "/dashboard-bar",
   defaultNotificationsOpen = false,
+  defaultSearchOpen = false,
+  defaultSearchQuery = "",
 }: DashboardOverviewProps) {
   const [timeRange, setTimeRange] = useState<TimeRange>("Last 14 days");
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
@@ -303,6 +307,8 @@ export default function DashboardOverview({
       timeRange={timeRange}
       onTimeRangeChange={setTimeRange}
       defaultNotificationsOpen={defaultNotificationsOpen}
+      defaultSearchOpen={defaultSearchOpen}
+      defaultSearchQuery={defaultSearchQuery}
     >
       {/* Top KPI Row */}
       <section
