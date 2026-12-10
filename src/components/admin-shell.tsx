@@ -248,6 +248,7 @@ interface AdminShellProps {
   onTimeRangeChange?: (range: TimeRange) => void;
   defaultNotificationsOpen?: boolean;
   defaultDateRangeOpen?: boolean;
+  theme?: "green" | "coral";
 }
 
 export default function AdminShell({
@@ -257,7 +258,9 @@ export default function AdminShell({
   onTimeRangeChange,
   defaultNotificationsOpen = false,
   defaultDateRangeOpen = false,
+  theme = "green",
 }: AdminShellProps) {
+  const isCoral = theme === "coral";
   const [activeNav, setActiveNav] = useState("overview");
   const [internalRange, setInternalRange] = useState<TimeRange>("Last 14 days");
   const [rangeMenuOpen, setRangeMenuOpen] = useState(defaultDateRangeOpen);
@@ -333,7 +336,13 @@ export default function AdminShell({
       {/* Brand */}
       <div className="px-5 pt-5 pb-4 flex items-center justify-between">
         <Link href={brandHref} className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-[9px] bg-[#16623F] flex items-center justify-center shadow-[0_2px_6px_rgba(22,98,63,0.22)]">
+          <div
+            className={`w-8 h-8 rounded-[9px] flex items-center justify-center ${
+              isCoral
+                ? "bg-[linear-gradient(135deg,#F77068_0%,#EB4B44_100%)] shadow-[0_2px_8px_rgba(235,75,68,0.28)]"
+                : "bg-[#16623F] shadow-[0_2px_6px_rgba(22,98,63,0.22)]"
+            }`}
+          >
             <span className="text-white font-bold text-[17px] leading-none">
               n
             </span>
@@ -389,7 +398,11 @@ export default function AdminShell({
                       <span className="flex items-center gap-2.5">
                         <span
                           className={
-                            isActive ? "text-[#17593A]" : "text-[#8E938F]"
+                            isActive
+                              ? isCoral
+                                ? "text-[#E84E46]"
+                                : "text-[#17593A]"
+                              : "text-[#8E938F]"
                           }
                         >
                           <NavIcon icon={item.icon} />
@@ -397,7 +410,11 @@ export default function AdminShell({
                         <span>{item.label}</span>
                       </span>
                       {item.badge ? (
-                        <span className="px-1.5 py-0.5 min-w-[20px] rounded-full bg-[#16623F] text-white text-[10px] font-semibold leading-none text-center tabular-nums">
+                        <span
+                          className={`px-1.5 py-0.5 min-w-[20px] rounded-full text-white text-[10px] font-semibold leading-none text-center tabular-nums ${
+                            isCoral ? "bg-[#EB4B44]" : "bg-[#16623F]"
+                          }`}
+                        >
                           {item.badge}
                         </span>
                       ) : null}
@@ -417,7 +434,13 @@ export default function AdminShell({
           className="w-full flex items-center justify-between px-2 py-2 rounded-[12px] hover:bg-[#F6F6F2] transition-colors text-left cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-full bg-[#D8ECEF] text-[#216E7D] text-[11px] font-bold flex items-center justify-center shrink-0">
+            <div
+              className={`w-8 h-8 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                isCoral
+                  ? "bg-[#E2EFE6] text-[#1D6744]"
+                  : "bg-[#D8ECEF] text-[#216E7D]"
+              }`}
+            >
               CD
             </div>
             <div className="min-w-0">
@@ -486,7 +509,9 @@ export default function AdminShell({
                 </p>
                 <h1 className="text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#181C19] leading-tight mt-0.5">
                   Good afternoon,{" "}
-                  <span className="text-[#16623F]">Camille</span>
+                  <span className={isCoral ? "text-[#D9534B]" : "text-[#16623F]"}>
+                    Camille
+                  </span>
                 </h1>
               </div>
             </div>
@@ -501,12 +526,18 @@ export default function AdminShell({
                     setNotificationsOpen(false);
                     setRangeMenuOpen((prev) => !prev);
                   }}
-                  className="h-[36px] px-4 rounded-full bg-[#E6EFE9] border border-[#3B7C59]/65 text-[#17593A] text-[12px] font-semibold flex items-center gap-1.5 shadow-[0_2px_6px_rgba(23,89,58,0.12)] hover:bg-[#DCE9E0] transition-colors cursor-pointer"
+                  className={`h-[36px] px-4 rounded-full border text-[12px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    isCoral
+                      ? "bg-[#FDF2F1] border-[#E89B96] text-[#B93E38] shadow-[0_2px_8px_rgba(235,75,68,0.16)] hover:bg-[#FCE8E6]"
+                      : "bg-[#E6EFE9] border-[#3B7C59]/65 text-[#17593A] shadow-[0_2px_6px_rgba(23,89,58,0.12)] hover:bg-[#DCE9E0]"
+                  }`}
                 >
                   <span>{timeRange}</span>
                   <svg
                     aria-hidden="true"
-                    className="w-2.5 h-2.5 text-[#17593A]"
+                    className={`w-2.5 h-2.5 ${
+                      isCoral ? "text-[#B93E38]" : "text-[#17593A]"
+                    }`}
                     viewBox="0 0 12 12"
                     fill="currentColor"
                   >
@@ -517,6 +548,7 @@ export default function AdminShell({
                 {rangeMenuOpen ? (
                   <div className="absolute left-0 sm:left-auto sm:right-0 mt-2.5 z-40">
                     <DateRangePopover
+                      theme={theme}
                       selectedPreset={timeRange}
                       onApply={(preset) => {
                         setTimeRange(preset);
@@ -528,10 +560,12 @@ export default function AdminShell({
               </div>
 
               {/* Environment Pill */}
-              <div className="h-[32px] px-3 rounded-full bg-[#DCECE1] text-[#17593A] text-[12px] font-medium flex items-center gap-1.5 select-none">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1C7B4C]" />
-                <span>Production</span>
-              </div>
+              {!isCoral ? (
+                <div className="h-[32px] px-3 rounded-full bg-[#DCECE1] text-[#17593A] text-[12px] font-medium flex items-center gap-1.5 select-none">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1C7B4C]" />
+                  <span>Production</span>
+                </div>
+              ) : null}
 
               {/* Search Input */}
               <div className="relative flex items-center">
@@ -585,7 +619,11 @@ export default function AdminShell({
                     <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                   </svg>
                   {hasUnread ? (
-                    <span className="absolute top-[7px] right-[8px] w-[6px] h-[6px] rounded-full bg-[#16623F]" />
+                    <span
+                      className={`absolute top-[7px] right-[8px] w-[6px] h-[6px] rounded-full ${
+                        isCoral ? "bg-[#EB4B44]" : "bg-[#16623F]"
+                      }`}
+                    />
                   ) : null}
                 </button>
 
@@ -603,7 +641,11 @@ export default function AdminShell({
                       <button
                         type="button"
                         onClick={markAllRead}
-                        className="text-[11.5px] font-medium text-[#16623F] hover:text-[#114A30] transition-colors cursor-pointer"
+                        className={`text-[11.5px] font-medium transition-colors cursor-pointer ${
+                          isCoral
+                            ? "text-[#D94436] hover:text-[#B93E38]"
+                            : "text-[#16623F] hover:text-[#114A30]"
+                        }`}
                       >
                         Mark all read
                       </button>

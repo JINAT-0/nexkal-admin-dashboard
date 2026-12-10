@@ -76,6 +76,7 @@ interface KpiMetric {
   deltaSuffix: string;
   deltaTone: "positive" | "negative";
   sparkTone: "cyan" | "green";
+  coralSparkTone: "mint" | "coral" | "violet";
   sparkPoints: string;
 }
 
@@ -88,6 +89,7 @@ const KPI_METRICS: KpiMetric[] = [
     deltaSuffix: "vs Oct",
     deltaTone: "positive",
     sparkTone: "cyan",
+    coralSparkTone: "mint",
     sparkPoints: "0,24 14,22 28,19 42,16 56,12 70,7 84,2",
   },
   {
@@ -98,6 +100,7 @@ const KPI_METRICS: KpiMetric[] = [
     deltaSuffix: "this month · 13.3% of MAU",
     deltaTone: "positive",
     sparkTone: "green",
+    coralSparkTone: "coral",
     sparkPoints: "0,24 14,21 28,18 42,14 56,10 70,6 84,2",
   },
   {
@@ -108,6 +111,7 @@ const KPI_METRICS: KpiMetric[] = [
     deltaSuffix: "vs Oct",
     deltaTone: "positive",
     sparkTone: "green",
+    coralSparkTone: "coral",
     sparkPoints: "0,24 14,21 28,17 42,14 56,10 70,6 84,2",
   },
   {
@@ -118,6 +122,7 @@ const KPI_METRICS: KpiMetric[] = [
     deltaSuffix: "€0.03 per active user",
     deltaTone: "negative",
     sparkTone: "cyan",
+    coralSparkTone: "violet",
     sparkPoints: "0,24 14,21 28,18 42,14 56,10 70,6 84,2",
   },
 ];
@@ -128,6 +133,8 @@ interface AttentionItem {
   subtitle: string;
   badgeBg: string;
   badgeText: string;
+  coralBadgeBg: string;
+  coralBadgeText: string;
   icon: "flag" | "crown" | "sparkle" | "alert";
 }
 
@@ -138,6 +145,8 @@ const ATTENTION_ITEMS: AttentionItem[] = [
     subtitle: "Oldest 2 days · 4 about the same food",
     badgeBg: "bg-[#E9F3EC]",
     badgeText: "text-[#17593A]",
+    coralBadgeBg: "bg-[#FDECE9]",
+    coralBadgeText: "text-[#D94436]",
     icon: "flag",
   },
   {
@@ -146,6 +155,8 @@ const ATTENTION_ITEMS: AttentionItem[] = [
     subtitle: "Store is retrying payment · grace 16 days",
     badgeBg: "bg-[#FCF4DF]",
     badgeText: "text-[#C58E1E]",
+    coralBadgeBg: "bg-[#FCF4DF]",
+    coralBadgeText: "text-[#C58E1E]",
     icon: "crown",
   },
   {
@@ -154,6 +165,8 @@ const ATTENTION_ITEMS: AttentionItem[] = [
     subtitle: "Day 8 of 30 · on track for €1,170",
     badgeBg: "bg-[#E8F6F8]",
     badgeText: "text-[#299BB0]",
+    coralBadgeBg: "bg-[#EFEBFB]",
+    coralBadgeText: "text-[#8472D9]",
     icon: "sparkle",
   },
   {
@@ -162,6 +175,8 @@ const ATTENTION_ITEMS: AttentionItem[] = [
     subtitle: "41 failed syncs today · Android 15",
     badgeBg: "bg-[#E9F3EC]",
     badgeText: "text-[#17593A]",
+    coralBadgeBg: "bg-[#FDECE9]",
+    coralBadgeText: "text-[#D94436]",
     icon: "alert",
   },
 ];
@@ -172,6 +187,7 @@ interface CountryRow {
   premium: string;
   percent: number;
   barColor: string;
+  coralBarColor: string;
 }
 
 const COUNTRY_ROWS: CountryRow[] = [
@@ -181,6 +197,7 @@ const COUNTRY_ROWS: CountryRow[] = [
     premium: "702 Premium",
     percent: 100,
     barColor: "bg-[#17593A]",
+    coralBarColor: "bg-[#FB6B64]",
   },
   {
     name: "Belgium",
@@ -188,6 +205,7 @@ const COUNTRY_ROWS: CountryRow[] = [
     premium: "248 Premium",
     percent: 40,
     barColor: "bg-[#4AA378]",
+    coralBarColor: "bg-[#F58B7E]",
   },
   {
     name: "Switzerland",
@@ -195,6 +213,7 @@ const COUNTRY_ROWS: CountryRow[] = [
     premium: "196 Premium",
     percent: 26,
     barColor: "bg-[#3CB3C5]",
+    coralBarColor: "bg-[#73C89E]",
   },
   {
     name: "Canada (QC)",
@@ -202,6 +221,7 @@ const COUNTRY_ROWS: CountryRow[] = [
     premium: "118 Premium",
     percent: 23,
     barColor: "bg-[#3CB3C5]",
+    coralBarColor: "bg-[#9B8CE0]",
   },
   {
     name: "Luxembourg",
@@ -209,6 +229,7 @@ const COUNTRY_ROWS: CountryRow[] = [
     premium: "48 Premium",
     percent: 10.5,
     barColor: "bg-[#F0C24B]",
+    coralBarColor: "bg-[#EEB63F]",
   },
 ];
 
@@ -216,13 +237,34 @@ interface LoggingMethodRow {
   label: string;
   percent: number;
   barColor: string;
+  coralBarColor: string;
 }
 
 const LOGGING_METHODS: LoggingMethodRow[] = [
-  { label: "Search", percent: 58, barColor: "bg-[#36B5C8]" },
-  { label: "Photo AI", percent: 24, barColor: "bg-[#17593A]" },
-  { label: "Describe (text AI)", percent: 11, barColor: "bg-[#4AA378]" },
-  { label: "Favourites & recent", percent: 7, barColor: "bg-[#F0C24B]" },
+  {
+    label: "Search",
+    percent: 58,
+    barColor: "bg-[#36B5C8]",
+    coralBarColor: "bg-[#6EC99B]",
+  },
+  {
+    label: "Photo AI",
+    percent: 24,
+    barColor: "bg-[#17593A]",
+    coralBarColor: "bg-[#FA5A54]",
+  },
+  {
+    label: "Describe (text AI)",
+    percent: 11,
+    barColor: "bg-[#4AA378]",
+    coralBarColor: "bg-[#9B8CE0]",
+  },
+  {
+    label: "Favourites & recent",
+    percent: 7,
+    barColor: "bg-[#F0C24B]",
+    coralBarColor: "bg-[#EEB63F]",
+  },
 ];
 
 function AttentionIcon({ icon }: { icon: AttentionItem["icon"] }) {
@@ -258,16 +300,24 @@ function AttentionIcon({ icon }: { icon: AttentionItem["icon"] }) {
   }
 }
 
+const SPARK_COLORS = {
+  cyan: "#26B5C8",
+  green: "#17593A",
+  mint: "#53B786",
+  coral: "#EE5A52",
+  violet: "#9383E0",
+} as const;
+
 function Sparkline({
   points,
   tone,
   id,
 }: {
   points: string;
-  tone: "cyan" | "green";
+  tone: keyof typeof SPARK_COLORS;
   id: string;
 }) {
-  const strokeColor = tone === "cyan" ? "#26B5C8" : "#17593A";
+  const strokeColor = SPARK_COLORS[tone];
   const areaPoints = `${points} 84,26 0,26`;
 
   return (
@@ -299,13 +349,16 @@ interface DashboardOverviewProps {
   brandHref?: string;
   defaultNotificationsOpen?: boolean;
   defaultDateRangeOpen?: boolean;
+  theme?: "green" | "coral";
 }
 
 export default function DashboardOverview({
   brandHref = "/dashboard-bar",
   defaultNotificationsOpen = false,
   defaultDateRangeOpen = false,
+  theme = "green",
 }: DashboardOverviewProps) {
+  const isCoral = theme === "coral";
   const [timeRange, setTimeRange] = useState<TimeRange>("Last 14 days");
   const [hoveredBarIndex, setHoveredBarIndex] = useState<number | null>(null);
 
@@ -320,6 +373,7 @@ export default function DashboardOverview({
       onTimeRangeChange={setTimeRange}
       defaultNotificationsOpen={defaultNotificationsOpen}
       defaultDateRangeOpen={defaultDateRangeOpen}
+      theme={theme}
     >
       {/* Top KPI Row */}
       <section
@@ -337,9 +391,9 @@ export default function DashboardOverview({
                 {kpi.value}
               </span>
               <Sparkline
-                id={kpi.id}
+                id={`${theme}-${kpi.id}`}
                 points={kpi.sparkPoints}
-                tone={kpi.sparkTone}
+                tone={isCoral ? kpi.coralSparkTone : kpi.sparkTone}
               />
             </div>
 
@@ -347,7 +401,9 @@ export default function DashboardOverview({
               <span
                 className={`font-semibold inline-flex items-center gap-0.5 ${
                   kpi.deltaTone === "positive"
-                    ? "text-[#17593A]"
+                    ? isCoral
+                      ? "text-[#2B8A5B]"
+                      : "text-[#17593A]"
                     : "text-[#D94436]"
                 }`}
               >
@@ -371,11 +427,19 @@ export default function DashboardOverview({
 
             <div className="flex items-center gap-4 text-[11.5px] text-[#7A807C]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-[3px] bg-[#6FD4DF]" />
+                <span
+                  className={`w-2.5 h-2.5 rounded-[3px] ${
+                    isCoral ? "bg-[#BBE5CD]" : "bg-[#6FD4DF]"
+                  }`}
+                />
                 <span>Sign-ups</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-[3px] bg-[#17593A]" />
+                <span
+                  className={`w-2.5 h-2.5 rounded-[3px] ${
+                    isCoral ? "bg-[#FA5A54]" : "bg-[#17593A]"
+                  }`}
+                />
                 <span>Premium starts (×6)</span>
               </span>
             </div>
@@ -436,11 +500,19 @@ export default function DashboardOverview({
                         ) : null}
 
                         <div
-                          className="w-[42%] max-w-[16px] rounded-t-[4px] rounded-b-[2px] bg-[#6FD4DF] group-hover:bg-[#58C8D5] transition-all duration-200"
+                          className={`w-[42%] max-w-[16px] rounded-t-[4px] rounded-b-[2px] transition-all duration-200 ${
+                            isCoral
+                              ? "bg-[#BBE5CD] group-hover:bg-[#A4D9BC]"
+                              : "bg-[#6FD4DF] group-hover:bg-[#58C8D5]"
+                          }`}
                           style={{ height: `${signupHeight}%` }}
                         />
                         <div
-                          className="w-[42%] max-w-[16px] rounded-t-[4px] rounded-b-[2px] bg-[#17593A] group-hover:bg-[#1E6E48] transition-all duration-200"
+                          className={`w-[42%] max-w-[16px] rounded-t-[4px] rounded-b-[2px] transition-all duration-200 ${
+                            isCoral
+                              ? "bg-[#FA5A54] group-hover:bg-[#EB4842]"
+                              : "bg-[#17593A] group-hover:bg-[#1E6E48]"
+                          }`}
                           style={{ height: `${premiumHeight}%` }}
                         />
                       </div>
@@ -487,12 +559,22 @@ export default function DashboardOverview({
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div
-                    className={`w-8 h-8 rounded-[10px] ${item.badgeBg} ${item.badgeText} flex items-center justify-center shrink-0 mt-0.5`}
+                    className={`w-8 h-8 rounded-[10px] ${
+                      isCoral ? item.coralBadgeBg : item.badgeBg
+                    } ${
+                      isCoral ? item.coralBadgeText : item.badgeText
+                    } flex items-center justify-center shrink-0 mt-0.5`}
                   >
                     <AttentionIcon icon={item.icon} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-semibold text-[#181C19] group-hover:text-[#16623F] transition-colors leading-snug">
+                    <p
+                      className={`text-[12.5px] font-semibold text-[#181C19] transition-colors leading-snug ${
+                        isCoral
+                          ? "group-hover:text-[#D94436]"
+                          : "group-hover:text-[#16623F]"
+                      }`}
+                    >
                       {item.title}
                     </p>
                     <p className="text-[11px] text-[#8E938F] mt-0.5 leading-snug">
@@ -544,7 +626,9 @@ export default function DashboardOverview({
 
                 <div className="w-full h-[7px] rounded-full bg-transparent overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${country.barColor}`}
+                    className={`h-full rounded-full ${
+                      isCoral ? country.coralBarColor : country.barColor
+                    }`}
                     style={{ width: `${country.percent}%` }}
                   />
                 </div>
@@ -582,7 +666,9 @@ export default function DashboardOverview({
                   </div>
                   <div className="w-full h-[5px] rounded-full bg-[#EFEFEA] overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${method.barColor}`}
+                      className={`h-full rounded-full ${
+                        isCoral ? method.coralBarColor : method.barColor
+                      }`}
                       style={{ width: `${method.percent}%` }}
                     />
                   </div>

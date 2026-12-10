@@ -124,13 +124,16 @@ function getRangeForPreset(preset: DateRangePreset): {
 interface DateRangePopoverProps {
   selectedPreset: DateRangePreset;
   onApply: (preset: DateRangePreset) => void;
+  theme?: "green" | "coral";
 }
 
 /** Two-pane date range selector popover with preset shortcuts and an interactive calendar. */
 export default function DateRangePopover({
   selectedPreset,
   onApply,
+  theme = "green",
 }: DateRangePopoverProps) {
+  const isCoral = theme === "coral";
   const initialRange = getRangeForPreset(selectedPreset);
   const [draftPreset, setDraftPreset] =
     useState<DateRangePreset>(selectedPreset);
@@ -229,14 +232,20 @@ export default function DateRangePopover({
                 onClick={() => handlePresetClick(preset)}
                 className={`w-full px-2.5 py-2 rounded-[9px] flex items-center gap-2 text-left text-[12px] transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-[#E8F1EB] text-[#181C19] font-medium"
+                    ? isCoral
+                      ? "bg-[#FDF2F0] text-[#181C19] font-medium"
+                      : "bg-[#E8F1EB] text-[#181C19] font-medium"
                     : "text-[#4D524E] hover:bg-[#F7F7F3] font-normal"
                 }`}
               >
                 <svg
                   aria-hidden="true"
                   className={`w-3.5 h-3.5 shrink-0 ${
-                    isSelected ? "text-[#16623F]" : "text-[#9A9E99]"
+                    isSelected
+                      ? isCoral
+                        ? "text-[#EB4B44]"
+                        : "text-[#16623F]"
+                      : "text-[#9A9E99]"
                   }`}
                   viewBox="0 0 24 24"
                   fill="none"
@@ -314,9 +323,13 @@ export default function DateRangePopover({
                     onClick={() => handleDayClick(dateCell)}
                     className={`h-[30px] rounded-[9px] text-[11.5px] tabular-nums transition-all cursor-pointer flex items-center justify-center ${
                       isEnd
-                        ? "bg-[#16623F] text-white font-semibold shadow-[0_4px_10px_rgba(22,98,63,0.28)]"
+                        ? isCoral
+                          ? "bg-[linear-gradient(180deg,#FF675F_0%,#EB4A44_100%)] text-white font-semibold shadow-[0_4px_12px_rgba(235,74,68,0.34)]"
+                          : "bg-[#16623F] text-white font-semibold shadow-[0_4px_10px_rgba(22,98,63,0.28)]"
                         : isStart || isInRange
-                        ? "bg-[#EAF2EC] text-[#17593A] font-medium hover:bg-[#DFECE3]"
+                        ? isCoral
+                          ? "bg-[#FDF2F0] text-[#D64B44] font-medium hover:bg-[#FCE6E3]"
+                          : "bg-[#EAF2EC] text-[#17593A] font-medium hover:bg-[#DFECE3]"
                         : "text-[#4D524E] hover:bg-[#F5F5F1]"
                     }`}
                   >
@@ -335,7 +348,11 @@ export default function DateRangePopover({
             <button
               type="button"
               onClick={() => onApply(draftPreset)}
-              className="h-[32px] px-4 rounded-full bg-[linear-gradient(180deg,#2C855A_0%,#145235_100%)] hover:brightness-105 active:scale-[0.98] text-white text-[12px] font-semibold shadow-[0_6px_14px_rgba(20,82,53,0.28)] transition-all cursor-pointer shrink-0"
+              className={`h-[32px] px-4 rounded-full text-white text-[12px] font-semibold transition-all cursor-pointer shrink-0 hover:brightness-105 active:scale-[0.98] ${
+                isCoral
+                  ? "bg-[linear-gradient(180deg,#FF675F_0%,#EB4A44_100%)] shadow-[0_6px_16px_rgba(235,74,68,0.35)]"
+                  : "bg-[linear-gradient(180deg,#2C855A_0%,#145235_100%)] shadow-[0_6px_14px_rgba(20,82,53,0.28)]"
+              }`}
             >
               Apply
             </button>
